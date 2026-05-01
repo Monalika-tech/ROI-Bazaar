@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { LayoutDashboard } from "lucide-react";
 import { Header } from "@/components/site/Header";
@@ -26,10 +25,6 @@ import { ActionModal } from "@/components/site/ActionModal";
 import { PaymentModal, type PaymentRequest, type TxnRecord } from "@/components/site/PaymentModal";
 import { Dashboard } from "@/components/site/Dashboard";
 
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
 // Decide a sensible amount per action so the payment modal always has a value.
 function inferAmount(label: string, item?: string): number {
   const l = label.toLowerCase();
@@ -45,7 +40,7 @@ function inferAmount(label: string, item?: string): number {
 
 const PAID_ACTIONS = ["apply", "invest", "sip", "recharge", "bill", "get card", "buy", "pay"];
 
-function Index() {
+export function HomePage() {
   const [loginOpen, setLoginOpen] = useState(false);
   const [user, setUser] = useState<string | null>(null);
   const [modal, setModal] = useState<{ title: string; message: string } | null>(null);
